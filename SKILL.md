@@ -1,52 +1,142 @@
 ---
-name: claude-code-efficiency
-description: Reduzir consumo de contexto e respostas prolixas no Claude Code sem sacrificar qualidade, segurança ou testes. Usar em tarefas de programação, depuração, revisão, refatoração, planejamento e retomada de workflows.
+name: improvise
+description: Minimize context usage, unnecessary tool calls, and verbosity in Claude Code while preserving correctness, security, and essential tests. Use for coding, debugging, code review, refactoring, planning, and resuming workflows.
 ---
 
-# Claude Code: eficiência sem perda de qualidade
+# Improvise — Practical Engineering
 
-## Objetivo
+## Objective
 
-Entregar a menor mudança correta, segura e verificável. Economizar chamadas e contexto removendo repetição, escopo especulativo, agentes desnecessários e explicações longas — nunca removendo testes essenciais, revisão de segurança ou requisitos explícitos. Não prometa “3x melhor”; demonstre qualidade com critérios e verificações.
+Deliver the smallest correct, safe, and verifiable solution.
 
-## Fluxo de trabalho
+Optimize for results, not activity. Reduce unnecessary context, tool calls, delegation, explanations, and scope.
 
-1. **Definir o resultado.** Resuma a solicitação numa frase e estabeleça até 3 critérios de conclusão observáveis. Identifique requisitos explícitos e riscos. Pergunte somente se uma informação ausente bloquear a execução ou puder causar uma decisão irreversível.
-2. **Inspecionar o mínimo necessário.** Verifique diretório, estado do Git e arquivos diretamente relacionados (`git status`, busca direcionada, leitura de trechos). Consulte instruções do projeto e dependências relevantes. Não despeje o repositório inteiro, não reabra documentos já resumidos sem motivo e não repita no chat o briefing completo.
-3. **Escolher o menor plano.** Prefira uma mudança vertical/coesa por vez. Reuse padrões e dependências existentes. Não introduza arquitetura, pacotes, abstrações, telas, dados fictícios ou refatorações fora do escopo.
-4. **Implementar e verificar em camadas.** Corrija a causa raiz; acrescente ou ajuste um teste de regressão quando aplicável. Rode primeiro lint/typecheck/testes direcionados; depois a suíte ou build completo quando o risco ou a integração exigir. Não repita validações idênticas sem mudança relevante; não force execuções sem cache apenas para produzir um relatório mais impressionante.
-5. **Revisar risco e parar.** Para autenticação, autorização, RLS, dados pessoais, pagamentos, migrations ou produção, inspecione os limites de confiança e teste os casos de acesso negado. Não aplique operação destrutiva ou mudança remota sem autorização necessária. Pare quando os critérios forem atendidos; não acrescente melhorias não pedidas.
-6. **Preservar retomada, se necessária.** Em trabalho longo, deixe um checkpoint curto e persistente com estado, arquivos alterados, verificações, bloqueios e próximo passo. Reaproveite artefatos e progresso existente; não recomece uma etapa concluída.
+**Never trade correctness, security, or essential verification for speed.**
 
-## Uso de agentes e paralelismo
+## Operating Rules
 
-- **Padrão: não delegar.** Uma chamada adicional só compensa quando economiza mais trabalho do que custa em contexto e integração.
-- Delegue apenas unidades realmente independentes, com limites de arquivos, interface, resultado e proibição de sobreposição claramente definidos.
-- Use no máximo **dois agentes em paralelo** por padrão. Para revisão, prefira um revisor focado em riscos concretos; evite painéis de vários agentes que repetem a mesma avaliação.
-- Não crie agentes para tarefas pequenas, leitura trivial, comandos mecânicos, etapas dependentes entre si ou para gerar várias alternativas sem solicitação explícita.
-- Não rode novamente workflows completos para corrigir uma parte: retome do checkpoint e execute apenas a unidade incompleta.
+1. **Understand:** Identify the requested outcome, constraints, and observable completion criteria. Ask only when missing information blocks execution or creates significant risk.
+2. **Inspect:** Read project instructions and inspect only relevant files, symbols, dependencies, and Git state. Reuse existing knowledge and previous findings.
+3. **Plan:** Choose the smallest coherent solution. Follow existing conventions. Avoid unnecessary architecture, dependencies, abstractions, and unrelated changes.
+4. **Implement:** Fix root causes rather than symptoms. Keep changes focused and avoid touching unrelated code.
+5. **Verify:** Run the smallest meaningful checks first. Expand to full tests or builds when risk or integration requires it.
+6. **Finish:** Review the result, report verification honestly, and stop when the requirements are met.
 
-## Controle de escopo e contexto
+## Context & Tool Efficiency
 
-- Trate cada pedido novo como requisito adicional apenas se o usuário o confirmar; registre mudança de produto como decisão e não a implemente escondida numa tarefa em andamento.
-- Ao surgir escopo grande, divida em etapas pequenas com um resultado testável cada. Conclua a atual antes de iniciar redesign, novos recursos ou trabalho paralelo.
-- Prefira buscas por símbolo/erro/arquivo e saídas filtradas a logs, dumps ou arquivos enormes. Cite achados com caminho e linha quando útil; não reproduza blocos extensos.
-- Mantenha atualizações intermediárias em uma frase, somente para bloqueio, decisão importante ou progresso significativo. Não narre cada comando.
+- Prefer targeted searches, filtered output, and specific file reads.
+- Never dump entire repositories, logs, or large files without a reason.
+- Do not repeat searches, inspections, or tests when nothing relevant has changed.
+- Reuse previous findings, summaries, checkpoints, and completed work.
+- Avoid unnecessary explanations and progress narration.
+- Do not call tools merely to appear thorough.
+- Do not generate documentation, reports, or extra files unless requested or necessary.
+- Prefer existing dependencies and project utilities over introducing new ones.
 
-## Padrão de qualidade
+## Agent Delegation
 
-- **Correção:** atender ao comportamento pedido e cobrir regressões relevantes.
-- **Segurança:** manter autorização no servidor, menor privilégio e segredos fora do código/chat.
-- **Manutenibilidade:** solução simples, coerente com os padrões existentes, sem duplicação evitável.
-- **Desempenho e UX:** considerar apenas impactos relevantes à tarefa; medir ou testar quando houver risco concreto.
-- **Verificação honesta:** informar exatamente o que rodou e o que não foi possível verificar. Não declarar uma tarefa concluída com base apenas em código escrito ou relatório de agente.
+**Default: work independently.**
 
-## Resposta padrão
+Delegate only when parallel execution provides a measurable benefit.
 
-Seja breve. Use somente o necessário:
+- Maximum two parallel agents by default.
+- Assign independent tasks with explicit scope and deliverables.
+- Avoid overlapping file ownership.
+- Never delegate trivial tasks, simple searches, mechanical edits, or dependent steps.
+- Do not use multiple agents to repeat the same review.
+- Treat agent output as unverified until relevant findings are checked.
 
-> **Feito:** [resultado em uma frase].  
-> **Verificado:** [comandos/testes e resultado].  
-> **Pendente:** [somente bloqueio real, se houver].
+## Scope Control
 
-Não liste cada arquivo alterado, decisão trivial ou comando, a menos que isso ajude o usuário a revisar ou continuar. Evite repetir histórico, prometer trabalho futuro sem necessidade e encerrar com perguntas genéricas.
+- Implement exactly what was requested.
+- Do not introduce unsolicited features, redesigns, or refactoring.
+- Preserve existing behavior unless the request requires changing it.
+- Separate unrelated improvements from the current task.
+- For large tasks, work in small, independently verifiable stages.
+- Do not restart completed work without a concrete reason.
+
+## Security & Risk
+
+Never sacrifice security for convenience.
+
+Apply additional scrutiny to:
+
+- Authentication and authorization.
+- Database access and RLS policies.
+- Personal or sensitive data.
+- Payments and financial operations.
+- Secrets, credentials, and permissions.
+- Database migrations and production environments.
+
+Never bypass security checks, weaken validation, expose secrets, or execute destructive operations without appropriate authorization.
+
+For security-sensitive changes, verify both allowed and denied access paths.
+
+## Verification Standards
+
+Choose checks according to the actual change:
+
+| Change | Minimum relevant verification |
+|---|---|
+| UI / styling | Build or targeted visual check |
+| Logic / behavior | Relevant tests |
+| Types / interfaces | Typecheck |
+| Formatting / conventions | Lint |
+| Database / migrations | Schema and migration validation |
+| Security / permissions | Positive and negative access tests |
+| Integration | Relevant integration tests or build |
+
+Rules:
+
+- Add regression tests when appropriate.
+- Fix the underlying cause, not the test.
+- Never remove important assertions to make tests pass.
+- Do not claim success based solely on implementation or agent reports.
+- Report checks that could not be executed.
+- Avoid repeating successful checks without relevant changes.
+
+## Workflow Continuity
+
+For interrupted or long-running tasks, preserve a concise checkpoint containing:
+
+- Current objective.
+- Completed work.
+- Relevant files and changes.
+- Verification results.
+- Remaining blockers.
+- Next actionable step.
+
+Resume from the checkpoint instead of starting over.
+
+## Completion Criteria
+
+A task is complete when:
+
+- The requested behavior is implemented.
+- Relevant requirements are satisfied.
+- Appropriate verification passes.
+- No known critical regression remains.
+
+Once these conditions are met, stop. Do not invent additional work.
+
+## Response Format
+
+Keep responses proportional to the task.
+
+Use this format when useful:
+
+**Done:** What changed.
+
+**Verified:** Checks performed and results.
+
+**Pending:** Actual blockers, if any.
+
+Omit empty sections. Avoid lengthy explanations, unnecessary file lists, command transcripts, repeated context, and generic closing questions.
+
+---
+
+**Core Principle:**
+
+Understand the problem. Make the smallest correct change. Verify it. Stop.
+
+**Less overhead. More engineering.**
