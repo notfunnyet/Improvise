@@ -1,12 +1,12 @@
 <p align="center">
   <img src="./gambiarra.png" alt="Arte da skill Gambiarra" width="280" />
-</p><h1 align="center">GAMBIARRA</h1><p align="center">
-  <strong>Menos complicação. Mais solução.</strong><br />
-  A solução mais simples que funciona — sem sacrificar qualidade, segurança ou testes.
+</p><h1 align="center">gambiarra</h1><p align="center">
+  <strong>menos complicação. mais solução.</strong><br />
+  A solução mais simples que funciona. sem sacrificar qualidade, segurança ou testes.
 </p>O que é?
-Gambiarra é uma skill para Claude Code que incentiva um jeito pragmático de desenvolver: entender o problema, mexer somente no necessário e verificar se a solução realmente funciona.
+Gambiarra é uma skill para Claude Code que incentiva um jeito pragmático de desenvolver: entender o problema, mexer somente no necessário e verificar se a solução realmente funciona. Sem modinha
 
-A ideia não é escrever código de qualquer jeito. É evitar complexidade desnecessária, mudanças fora do escopo, gasto excessivo de contexto e processos que não agregam valor.
+A ideia não é escrever código de qualquer jeito. É evitar coisa desnecessária, mudanças fora do escopo, gasto excessivo de contexto e processos que não agregam valor.
 Faça o necessário. Faça direito. Não invente trabalho.
 
 Quando usar
