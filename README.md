@@ -1,12 +1,12 @@
  <p align="center">
-  <img src="./gambiarra.png" alt="Gambiarra" width="220" />
+  <img src="./improvise.png" alt="Improvise" width="220" />
 </p>
 
-<h1 align="center">gambiarra</h1>
+<h1 align="center">Improvise Skill</h1>
 
 <p align="center">
-  <strong>Menos complicação. Mais solução.</strong><br />
-  O caminho mais curto entre o problema e algo que funciona.
+  <strong>Less complexity. More solutions.</strong><br />
+  The shortest path between a problem and something that works.
 </p>
 
 <p align="center">
@@ -16,119 +16,122 @@
 
 ---
 
-## 🛠️ O que é?
+## 🛠️ What is it?
 
-**Gambiarra** é uma skill para Claude Code que ensina uma coisa simples: não complique o que não precisa ser complicado.
+**Improvise** is a skill for Claude Code built around one simple principle: don't overcomplicate what doesn't need to be complicated.
 
-A proposta é desenvolver com pragmatismo. Entender o problema, encontrar o caminho mais simples, fazer a alteração necessária e conferir se tudo funciona.
+Its goal is to encourage pragmatic development. Understand the problem, find the simplest approach, make the necessary changes, and verify that everything works.
 
-Não é sobre escrever código de qualquer jeito. É sobre evitar:
-- Arquiteturas desnecessárias.
-- Refatorações que ninguém pediu.
-- Dependências para resolver problemas simples.
-- Agentes trabalhando sem motivo.
-- Testes e processos que só fazem perder tempo.
-- Gastar contexto investigando o que não importa.
+It's not about writing careless code. It's about avoiding:
 
-**Preguiça inteligente também é engenharia.**
+- Unnecessary architectures.
+- Unrequested refactoring.
+- Dependencies for simple problems.
+- Agents working without a good reason.
+- Tests and processes that waste time.
+- Spending context investigating things that don't matter.
 
-## 💤 Quando usar?
+**Smart laziness is engineering, too.**
 
-Use a Gambiarra sempre que precisar:
+## 💤 When should you use it?
 
-- Criar ou implementar funcionalidades.
-- Corrigir bugs e investigar erros.
-- Refatorar ou revisar código.
-- Planejar mudanças técnicas.
-- Continuar um trabalho já iniciado.
-- Resolver aquele problema que parece simples, mas alguém quer transformar em um projeto de seis meses.
+Use Improvise whenever you need to:
 
-## ⚙️ Como ela trabalha?
+- Create or implement features.
+- Fix bugs and investigate errors.
+- Refactor or review code.
+- Plan technical changes.
+- Continue existing work.
+- Solve a problem that seems simple but someone wants to turn into a six-month project.
 
-| Etapa | O que acontece |
+## ⚙️ How does it work?
+
+| Stage | What happens |
 |---|---|
-| 01. Entender | Descobre o que precisa ser feito e quando considerar concluído. |
-| 02. Investigar | Olha apenas os arquivos e informações relevantes. |
-| 03. Simplificar | Escolhe a menor solução correta, aproveitando o que já existe. |
-| 04. Resolver | Implementa e corrige a causa do problema. |
-| 05. Verificar | Executa os testes adequados e confere o resultado. |
-| 06. Encerrar | Registra o que falta, se faltar algo, e para de mexer. |
+| 01. Understand | Identifies what needs to be done and what defines completion. |
+| 02. Investigate | Looks only at relevant files and information. |
+| 03. Simplify | Chooses the smallest correct solution, reusing what already exists. |
+| 04. Solve | Implements the solution and fixes the actual cause of the problem. |
+| 05. Verify | Runs appropriate tests and checks the results. |
+| 06. Finish | Reports anything still pending, if necessary, and stops making changes. |
 
-## 📏 Algumas regras básicas
+## 📏 Core principles
 
-- **Não invente trabalho:** faça o que foi pedido, não o que sua criatividade mandar.
-- **Menos é mais:** evite abstrações e dependências sem necessidade.
-- **Não trabalhe à toa:** agentes paralelos só quando realmente ajudam. No máximo dois por padrão.
-- **Não trapaceie nos testes:** nunca esconda erros removendo verificações importantes.
-- **Segurança não é opcional:** cuidado com permissões, autenticação, dados e segredos.
-- **Não finja que funcionou:** diga exatamente o que foi implementado e o que foi testado.
-- **Saiba a hora de parar:** resolveu? Verificou? Então acabou.
+- **Don't invent work:** Do what was requested, not what your creativity suggests.
+- **Less is more:** Avoid unnecessary abstractions and dependencies.
+- **Don't work for nothing:** Use parallel agents only when they genuinely help. No more than two by default.
+- **Don't cheat on tests:** Never hide errors by removing important checks.
+- **Security is not optional:** Be careful with permissions, authentication, data, and secrets.
+- **Never pretend something worked:** Clearly state what was implemented and what was tested.
+- **Know when to stop:** Solved? Verified? Then you're done.
 
-## 📦 Instalação
+## 📦 Installation
 
-Coloque a pasta `gambiarra` no diretório de skills do Claude Code.
+Place the `improvise` folder inside your Claude Code skills directory.
 
 **Windows**
+
 ```powershell
-%USERPROFILE%\.claude\skills\gambiarra\
+%USERPROFILE%\.claude\skills\improvise\
 ```
 
 **Linux / macOS**
+
 ```bash
-~/.claude/skills/gambiarra/
+~/.claude/skills/improvise/
 ```
 
-A estrutura deve ficar assim:
+The folder structure should look like this:
 
 ```text
-gambiarra/
+improvise/
 ├── SKILL.md
 ├── README.md
-└── gambiarra.png
+└── improvise.png
 ```
 
-**Importante:** no início do `SKILL.md`, confira se o identificador está correto:
+**Important:** Make sure the identifier at the beginning of `SKILL.md` is correct:
 
 ```yaml
 ---
-name: gambiarra
+name: improvise
 ---
 ```
 
-Renomear a pasta não altera automaticamente o nome definido no arquivo.
+Renaming the folder does not automatically change the name defined inside the file.
 
-## 📝 Como deve responder?
+## 📝 How should it respond?
 
-Nada de relatórios gigantes para uma correção de duas linhas.
+No massive reports for a two-line fix.
 
-A preferência é por algo assim:
+The preferred response looks something like this:
 
 ```text
-Feito: Corrigido o problema de autenticação.
+Done: Fixed the authentication issue.
 
-Verificado: Typecheck e testes executados com sucesso.
+Verified: Typecheck and tests passed successfully.
 
-Pendente: Nada.
+Pending: Nothing.
 ```
 
-Sem listar cada arquivo, cada comando e cada pensamento da IA. Só o que realmente importa.
+No need to list every file, every command, or every AI thought. Just what actually matters.
 
-## 💡 Filosofia
+## 💡 Philosophy
 
-A Gambiarra não quer reinventar a roda.
+Improvise doesn't want to reinvent the wheel.
 
-Quer que a roda gire.
+It wants to make the wheel turn.
 
-Não precisa de 15 arquivos para resolver um problema de 3 linhas. Não precisa de três agentes para mudar um botão. E definitivamente não precisa transformar cada tarefa em uma reforma completa.
+You don't need 15 files to solve a three-line problem. You don't need three agents to change a button. And you definitely don't need to turn every task into a complete overhaul.
 
-**Faça o necessário. Faça direito. Teste. E vá viver.**
+**Do what's necessary. Do it right. Test it. And go live your life.**
 
 <p align="center">
-  <strong>Se funciona, está seguro e foi verificado, não complique.</strong>
+  <strong>If it works, it's secure, and it's verified, don't overcomplicate it.</strong>
 </p>
 
 ---
 
-## 📄 Licença
+## 📄 License
 
-Distribuído sob a licença [MIT](LICENSE).
+Distributed under the [MIT License](LICENSE).
